@@ -62,11 +62,14 @@ export async function POST(req: NextRequest) {
       await prisma.auditLog.create({
         data: {
           userId: user.id,
-          userEmail: user.email,
+          userName: user.name,
           action: "MASTER_ADMIN_LOGIN_SUCCESS",
+          entityType: "USER",
+          entityId: user.id,
+          ipAddress: req.headers.get("x-forwarded-for") || "local",
           details: JSON.stringify({
+            email: user.email,
             role: user.role,
-            ip: req.headers.get("x-forwarded-for") || "local",
             userAgent: req.headers.get("user-agent") || "unknown",
           }),
         },
