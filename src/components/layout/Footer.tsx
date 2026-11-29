@@ -87,6 +87,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/pyqs" className="text-amber-400 hover:text-amber-300 font-bold transition flex items-center gap-1">
+                  <span>📄 Previous Year Papers (PYQs)</span>
+                </Link>
+              </li>
+              <li>
                 <Link href="/browse?type=free" className="text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1 transition">
                   <span>✨ 100% Free Notes</span>
                 </Link>

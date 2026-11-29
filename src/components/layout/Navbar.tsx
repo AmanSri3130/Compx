@@ -19,6 +19,7 @@ import {
   PackageCheck,
   Heart,
   MessageCircle,
+  FileText,
 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { useAuth } from "@/context/AuthContext";
@@ -161,6 +162,17 @@ export function Navbar() {
                 </div>
               )}
             </div>
+
+            <Link
+              href="/pyqs"
+              className="flex items-center gap-1.5 px-3 py-2 text-sm font-bold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/60 rounded-lg transition"
+            >
+              <FileText className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+              <span>PYQs</span>
+              <span className="text-[9px] font-extrabold uppercase tracking-wider bg-amber-500 text-slate-950 px-1.5 py-0.2 rounded-full">
+                New
+              </span>
+            </Link>
 
             <Link
               href="/browse?type=free"
@@ -354,6 +366,19 @@ export function Navbar() {
           </form>
 
           <div className="space-y-1 pt-2">
+            <Link
+              href="/pyqs"
+              className="flex items-center justify-between px-3 py-2.5 text-base font-bold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50 rounded-xl"
+            >
+              <div className="flex items-center gap-3">
+                <FileText className="w-5 h-5 text-amber-600 dark:text-amber-400" />
+                <span>PYQs (NIMS & CBSE)</span>
+              </div>
+              <span className="text-[10px] font-black uppercase bg-amber-500 text-slate-950 px-2 py-0.5 rounded-full">
+                New
+              </span>
+            </Link>
+
             <Link
               href="/browse?type=free"
               className="flex items-center gap-3 px-3 py-2.5 text-base font-semibold text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl"

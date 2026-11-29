@@ -37,10 +37,22 @@ export function HeroSection() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
         
-        {/* Top Badge */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-950/80 dark:text-indigo-300 text-xs sm:text-sm font-bold mb-6 shadow-sm border border-indigo-200/50 dark:border-indigo-800/50 animate-in fade-in slide-in-from-bottom-2">
-          <Sparkles className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-          <span>Exam Season 2026: 500+ New Topper Notes Added</span>
+        {/* Top Badges */}
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-6 animate-in fade-in slide-in-from-bottom-2">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-950/80 dark:text-indigo-300 text-xs sm:text-sm font-bold shadow-sm border border-indigo-200/50 dark:border-indigo-800/50">
+            <Sparkles className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+            <span>Exam Season 2026: 500+ New Topper Notes Added</span>
+          </div>
+
+          <Link
+            href="/pyqs"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-500/40 text-xs sm:text-sm font-extrabold hover:bg-amber-500/30 transition shadow-sm"
+          >
+            <span>🎓 NIMS University & CBSE PYQs</span>
+            <span className="text-[10px] uppercase tracking-wider bg-amber-500 text-slate-950 px-1.5 py-0.2 rounded-full font-black">
+              Unlocked
+            </span>
+          </Link>
         </div>
 
         {/* Main Headline */}
