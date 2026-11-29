@@ -22,7 +22,7 @@ export function Footer() {
               India's premier digital notes marketplace. Access verified handwritten topper notes, formula books, and chapter-wise question banks for School, Entrance & Competitive exams.
             </p>
             <p className="text-xs font-semibold text-indigo-400">
-              Study smart. Score higher. 🇮🇳
+              Powered by Notepediax 🇮🇳
             </p>
 
             {/* Social & Community links */}

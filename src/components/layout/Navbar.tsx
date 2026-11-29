@@ -85,7 +85,7 @@ export function Navbar() {
                 </span>
               </div>
               <p className="text-[10px] sm:text-[11px] font-medium text-slate-500 dark:text-slate-400 -mt-1 hidden sm:block tracking-wide">
-                Study smart. Score higher.
+                Powered by Notepediax
               </p>
             </div>
           </Link>
