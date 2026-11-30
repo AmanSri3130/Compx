@@ -1,6 +1,7 @@
 import React from "react";
 import prisma from "@/lib/prisma";
 import { HeroSection } from "@/components/home/HeroSection";
+import { ExamCarousel } from "@/components/home/ExamCarousel";
 import { CategoryCards } from "@/components/home/CategoryCards";
 import { FreeNotesSection } from "@/components/home/FreeNotesSection";
 import { TrendingSection } from "@/components/home/TrendingSection";
@@ -73,7 +74,10 @@ export default async function HomePage() {
       {/* 1. Hero with Search & Value Props */}
       <HeroSection />
 
-      {/* 2. Structured Category Cards */}
+      {/* 2. Interactive Competitive Exams & Education Carousel */}
+      <ExamCarousel />
+
+      {/* 3. Structured Category Cards */}
       <CategoryCards categories={categories} />
 
       {/* 3. 100% Free Notes Section */}
