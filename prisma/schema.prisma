@@ -170,7 +170,7 @@ model Payment {
   mode             String    @default("UPI_QR") // UPI_QR, WHATSAPP, GATEWAY_RAZORPAY
   amount           Float
   status           String    @default("PENDING") // PENDING, PENDING_VERIFICATION, PAID, REJECTED, REFUNDED
-  utr              String?   @unique
+  utr              String?
   screenshotUrl    String?
   gatewayPaymentId String?
   gatewayOrderId   String?
