@@ -6,6 +6,7 @@ import { NoticeBar } from "./NoticeBar";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 import { StudyChatbot } from "@/components/chat/StudyChatbot";
+import { CouponDiscountModal } from "@/components/home/CouponDiscountModal";
 
 export function StorefrontShell({
   children,
@@ -43,6 +44,9 @@ export function StorefrontShell({
 
       {/* AI Study Copilot Chatbot (Groq Llama 3) */}
       <StudyChatbot />
+
+      {/* Special COMPX 50% Off Discount Pop-up */}
+      <CouponDiscountModal />
 
       {/* Footer */}
       <Footer />
