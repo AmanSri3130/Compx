@@ -479,7 +479,7 @@ export function Navbar() {
           {/* WhatsApp Support Button */}
           <div className="pt-3">
             <a
-              href="https://wa.me/919876543210?text=Hello%20CompX%20Support"
+              href="https://wa.me/919256372970?text=Hello%20CompX%20Support"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2 w-full py-2.5 bg-emerald-600 text-white font-bold text-sm rounded-xl shadow-sm"

@@ -23,7 +23,7 @@ export default function AdminSettingsPage() {
   const [upiId, setUpiId] = useState("compx@upi");
   const [upiPayeeName, setUpiPayeeName] = useState("CompX Education");
   const [upiQrImageUrl, setUpiQrImageUrl] = useState("");
-  const [whatsappNumber, setWhatsappNumber] = useState("919876543210");
+  const [whatsappNumber, setWhatsappNumber] = useState("919256372970");
   const [whatsappWelcomeMsg, setWhatsappWelcomeMsg] = useState("");
   const [razorpayEnabled, setRazorpayEnabled] = useState(false);
   const [razorpayKeyId, setRazorpayKeyId] = useState("");
@@ -248,7 +248,7 @@ export default function AdminSettingsPage() {
                 required
                 value={whatsappNumber}
                 onChange={(e) => setWhatsappNumber(e.target.value)}
-                placeholder="e.g. 919876543210"
+                placeholder="e.g. 919256372970"
                 className="w-full bg-slate-800 border border-slate-700 text-white font-mono font-bold rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
               />
             </div>

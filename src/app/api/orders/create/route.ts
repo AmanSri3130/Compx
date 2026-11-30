@@ -33,7 +33,7 @@ export async function POST(req: Request) {
 
     const upiId = settings?.upiId || "compx@upi";
     const payeeName = settings?.upiPayeeName || "CompX Education";
-    const whatsappNumber = settings?.whatsappNumber || "919876543210";
+    const whatsappNumber = settings?.whatsappNumber || "919256372970";
 
     // Fetch notes to calculate true server-side price
     const notes = await prisma.note.findMany({

@@ -141,7 +141,7 @@ export function OrderConfirmationClient({ order }: { order: any }) {
               <div className="p-4 bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-100 dark:border-slate-800 text-xs text-slate-500 max-w-md mx-auto space-y-2">
                 <p>💡 This page checks status automatically. You don't need to refresh.</p>
                 <a
-                  href={`https://wa.me/919876543210?text=${encodeURIComponent(`Hello CompX Admin, I placed Order #${order.id} for ₹${order.finalAmount}. Please verify my UTR: ${order.payment?.utr || ""}`)}`}
+                  href={`https://wa.me/919256372970?text=${encodeURIComponent(`Hello CompX Admin, I placed Order #${order.id} for ₹${order.finalAmount}. Please verify my UTR: ${order.payment?.utr || ""}`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-emerald-600 font-bold hover:underline"
@@ -166,7 +166,7 @@ export function OrderConfirmationClient({ order }: { order: any }) {
               </p>
               <div className="pt-2">
                 <a
-                  href={`https://wa.me/919876543210?text=Hello%20CompX,%20my%20order%20${order.id}%20was%20rejected`}
+                  href={`https://wa.me/919256372970?text=Hello%20CompX,%20my%20order%20${order.id}%20was%20rejected`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-6 py-3 bg-emerald-600 text-white font-bold text-sm rounded-xl shadow-md"

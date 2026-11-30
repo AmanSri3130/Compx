@@ -285,7 +285,7 @@ export default function MyOrdersPage() {
                         </p>
                       </div>
                       <a
-                        href={`https://wa.me/919876543210?text=Hi%20Admin%20I%20placed%20Order%20${order.id}%20with%20UTR%20${order.payment?.utr || ""}`}
+                        href={`https://wa.me/919256372970?text=Hi%20Admin%20I%20placed%20Order%20${order.id}%20with%20UTR%20${order.payment?.utr || ""}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shrink-0 flex items-center gap-1 shadow-sm transition"
