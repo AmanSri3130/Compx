@@ -197,7 +197,7 @@ export async function POST(req: Request) {
         payeeName,
         upiIntentUri,
         dynamicQrDataUrl,
-        adminQrImageUrl: settings?.upiQrImageUrl || "/images/sample-upi-qr.svg",
+        adminQrImageUrl: settings?.upiQrImageUrl || "/images/phonepe-qr-aman.jpg",
         whatsAppUrl,
         whatsappNumber,
       },

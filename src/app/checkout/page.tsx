@@ -393,43 +393,40 @@ function CheckoutPage() {
                 Scan & Pay {formatPrice(orderData.finalAmount)}
               </h2>
               <p className="text-xs text-slate-500">
-                Exact amount is pre-encoded in this dynamic QR code
+                Scan using PhonePe or any UPI App to complete your payment
               </p>
             </div>
 
-            {/* Dynamic QR Display */}
-            {paymentDetails?.dynamicQrDataUrl ? (
-              <div className="flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-slate-800/60 rounded-3xl border border-slate-100 dark:border-slate-700/80 space-y-4">
-                <div className="p-3 bg-white rounded-2xl shadow-md border border-slate-100">
-                  <img
-                    src={paymentDetails.dynamicQrDataUrl}
-                    alt="Dynamic UPI QR"
-                    className="w-56 h-56 object-contain"
-                  />
-                </div>
-
-                {/* Mobile Intent Deep Link: opens GPay/PhonePe/Paytm directly */}
-                {paymentDetails.upiIntentUri && (
-                  <a
-                    href={paymentDetails.upiIntentUri}
-                    className="w-full sm:w-auto px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md flex items-center justify-center gap-2 transition"
-                  >
-                    <ExternalLink className="w-4 h-4" />
-                    <span>Pay via Any UPI App (GPay / PhonePe / Paytm)</span>
-                  </a>
-                )}
-
-                {/* Copy UPI ID */}
-                <div className="flex items-center gap-2 text-xs bg-white dark:bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
-                  <span className="text-slate-500">UPI ID:</span>
-                  <strong className="text-slate-800 dark:text-slate-100">{paymentDetails.upiId}</strong>
-                  <button onClick={handleCopyUpi} className="text-indigo-600 hover:underline flex items-center gap-1 ml-1 font-semibold">
-                    {copiedUpi ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-                    <span>{copiedUpi ? "Copied" : "Copy"}</span>
-                  </button>
-                </div>
+            {/* Official PhonePe QR Display */}
+            <div className="flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-slate-800/60 rounded-3xl border border-slate-100 dark:border-slate-700/80 space-y-4">
+              <div className="p-3 bg-white rounded-2xl shadow-md border border-slate-100">
+                <img
+                  src={paymentDetails?.adminQrImageUrl || "/images/phonepe-qr-aman.jpg"}
+                  alt="Official PhonePe UPI QR"
+                  className="w-64 h-auto max-h-80 object-contain rounded-xl"
+                />
               </div>
-            ) : null}
+
+              <div className="text-center">
+                <p className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                  Payee: <span className="text-indigo-600 dark:text-indigo-400 font-black">AMAN SHRIVASTAVA</span>
+                </p>
+                <p className="text-[11px] text-slate-500">
+                  Pay exact amount: <strong className="text-emerald-600">{formatPrice(orderData.finalAmount)}</strong>
+                </p>
+              </div>
+
+              {/* Mobile Intent Deep Link: opens GPay/PhonePe/Paytm directly if available */}
+              {paymentDetails?.upiIntentUri && (
+                <a
+                  href={paymentDetails.upiIntentUri}
+                  className="w-full sm:w-auto px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md flex items-center justify-center gap-2 transition"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                  <span>Tap to Pay via PhonePe / GPay / Paytm</span>
+                </a>
+              )}
+            </div>
 
             {/* WhatsApp Fallback Button */}
             {paymentDetails?.whatsAppUrl && (
