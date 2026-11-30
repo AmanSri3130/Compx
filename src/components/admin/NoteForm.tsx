@@ -23,6 +23,7 @@ export function NoteForm({ initialData }: { initialData?: any }) {
   const [fullDescription, setFullDescription] = useState(initialData?.fullDescription || "");
   const [coverImage, setCoverImage] = useState(initialData?.coverImage || "");
   const [pdfPath, setPdfPath] = useState(initialData?.pdfPath || "");
+  const [driveUrl, setDriveUrl] = useState(initialData?.driveUrl || "");
   const [previewPdfPath, setPreviewPdfPath] = useState(initialData?.previewPdfPath || "");
 
   const [categoryId, setCategoryId] = useState(initialData?.categoryId || "");
@@ -153,7 +154,8 @@ export function NoteForm({ initialData }: { initialData?: any }) {
       shortDescription,
       fullDescription: fullDescription || shortDescription,
       coverImage: coverImage || "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80",
-      pdfPath: pdfPath || "/storage/sample-pdfs/class10-science-topper-notes.pdf",
+      pdfPath: pdfPath || (driveUrl ? "drive" : "/storage/sample-pdfs/class10-science-topper-notes.pdf"),
+      driveUrl: driveUrl ? driveUrl.trim() : null,
       previewPdfPath: previewPdfPath || "/storage/previews/class10-science-sample.pdf",
       categoryId,
       subCategory,
@@ -392,22 +394,47 @@ export function NoteForm({ initialData }: { initialData?: any }) {
             </div>
           </div>
 
-          {/* Private PDF Upload */}
+          {/* Private PDF Upload or Google Drive Link */}
           <div>
-            <label className="block text-slate-300 font-bold mb-1">Private Protected PDF File *</label>
-            <div className="space-y-2">
-              <input
-                type="file"
-                accept="application/pdf"
-                onChange={(e) => handleFileUpload(e, "pdf", setPdfPath, setUploadingPdf)}
-                className="w-full text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-indigo-600 file:text-white hover:file:bg-indigo-700 cursor-pointer"
-              />
-              {uploadingPdf && <p className="text-indigo-400">Uploading private PDF document...</p>}
-              {pdfPath && (
-                <p className="text-emerald-400 font-bold flex items-center gap-1">
-                  <Check className="w-3.5 h-3.5" /> PDF Attached ({fileSize})
+            <label className="block text-slate-300 font-bold mb-1">
+              Protected PDF Document or Google Drive Link *
+            </label>
+            <div className="space-y-3">
+              {/* Drive Link Input */}
+              <div className="bg-slate-800/80 p-3 rounded-xl border border-slate-700/80 space-y-1.5">
+                <span className="text-[11px] font-bold text-amber-400 flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5" /> Option A: Attach Google Drive Link (Accessible ONLY after payment is verified)
+                </span>
+                <input
+                  type="url"
+                  value={driveUrl}
+                  onChange={(e) => setDriveUrl(e.target.value)}
+                  placeholder="https://drive.google.com/drive/folders/... or view link"
+                  className="w-full bg-slate-900 border border-slate-700 text-white rounded-lg px-3 py-2 text-xs focus:ring-1 focus:ring-amber-500"
+                />
+                <p className="text-[10px] text-slate-400">
+                  Ideal for large notes, folders, and resources. Locked until admin verifies payment.
                 </p>
-              )}
+              </div>
+
+              {/* Local PDF file upload */}
+              <div className="bg-slate-800/40 p-3 rounded-xl border border-slate-700/50 space-y-2">
+                <span className="text-[11px] font-bold text-indigo-400 flex items-center gap-1.5">
+                  <FileText className="w-3.5 h-3.5" /> Option B: Upload PDF Document Directly
+                </span>
+                <input
+                  type="file"
+                  accept="application/pdf"
+                  onChange={(e) => handleFileUpload(e, "pdf", setPdfPath, setUploadingPdf)}
+                  className="w-full text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-indigo-600 file:text-white hover:file:bg-indigo-700 cursor-pointer"
+                />
+                {uploadingPdf && <p className="text-indigo-400">Uploading private PDF document...</p>}
+                {pdfPath && (
+                  <p className="text-emerald-400 font-bold flex items-center gap-1">
+                    <Check className="w-3.5 h-3.5" /> PDF Attached ({fileSize})
+                  </p>
+                )}
+              </div>
             </div>
           </div>
         </div>

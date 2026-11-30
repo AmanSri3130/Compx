@@ -37,17 +37,31 @@ async function main() {
   });
 
   // 2. Seed Users (Super Admin, Admin, Student)
+  // Uses credentials from .env (ADMIN_EMAIL/PASSWORD, SUPER_ADMIN_EMAIL/PASSWORD)
   console.log("👤 Seeding Users...");
-  const superAdminPassword = await bcrypt.hash("SuperAdmin@123", 10);
-  const adminPassword = await bcrypt.hash("AdminPassword@123", 10);
+
+  const superAdminEmail = process.env.SUPER_ADMIN_EMAIL || "superadmin_0192@compx.in";
+  const superAdminPass  = process.env.SUPER_ADMIN_PASSWORD || "SuperAdmin_000@123";
+  const adminEmail      = process.env.ADMIN_EMAIL || "notepediaxcompxAman@compx.in";
+  const adminPass       = process.env.ADMIN_PASSWORD || "Aman413@adminpanel";
+
+  const superAdminPassword = await bcrypt.hash(superAdminPass, 10);
+  const adminPassword = await bcrypt.hash(adminPass, 10);
   const studentPassword = await bcrypt.hash("Student@123", 10);
 
+  console.log(`   ➜ Super Admin: ${superAdminEmail}`);
+  console.log(`   ➜ Admin:       ${adminEmail}`);
+
   const superAdmin = await prisma.user.upsert({
-    where: { email: "superadmin@compx.in" },
-    update: {},
+    where: { email: superAdminEmail },
+    update: {
+      password: superAdminPassword,
+      role: "SUPER_ADMIN",
+      permissions: JSON.stringify(["all"]),
+    },
     create: {
       name: "Super Administrator",
-      email: "superadmin@compx.in",
+      email: superAdminEmail,
       password: superAdminPassword,
       phone: "+91 99999 00001",
       role: "SUPER_ADMIN",
@@ -56,15 +70,19 @@ async function main() {
   });
 
   const admin = await prisma.user.upsert({
-    where: { email: "admin@compx.in" },
-    update: {},
-    create: {
-      name: "Academic Manager",
-      email: "admin@compx.in",
+    where: { email: adminEmail },
+    update: {
       password: adminPassword,
-      phone: "+91 99999 00002",
       role: "ADMIN",
-      permissions: JSON.stringify(["manage_notes", "manage_orders", "manage_cms", "view_revenue"]),
+      permissions: JSON.stringify(["manage_notes", "manage_orders", "manage_users", "manage_cms", "manage_coupons", "view_revenue", "manage_reviews", "manage_settings"]),
+    },
+    create: {
+      name: "Aman Srivastava",
+      email: adminEmail,
+      password: adminPassword,
+      phone: "+91 92563 72970",
+      role: "ADMIN",
+      permissions: JSON.stringify(["manage_notes", "manage_orders", "manage_users", "manage_cms", "manage_coupons", "view_revenue", "manage_reviews", "manage_settings"]),
     },
   });
 

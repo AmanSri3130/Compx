@@ -131,7 +131,11 @@ export default function StudentDashboardPage() {
       });
       const data = await res.json();
       if (res.ok && data.downloadUrl) {
-        window.location.href = data.downloadUrl;
+        if (data.isDriveLink) {
+          window.open(data.downloadUrl, "_blank");
+        } else {
+          window.location.href = data.downloadUrl;
+        }
       } else {
         alert(data.error || "Failed to download note");
       }

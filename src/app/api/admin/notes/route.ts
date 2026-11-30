@@ -88,14 +88,15 @@ export async function POST(req: Request) {
       isTrending = false,
       isBestSeller = false,
       pdfPath,
+      driveUrl,
       previewPdfPath,
       enableWatermark = true,
       metaTitle,
       metaDescription,
     } = body;
 
-    if (!title || !shortDescription || !categoryId || !pdfPath) {
-      return NextResponse.json({ error: "Title, description, category, and PDF file are required" }, { status: 400 });
+    if (!title || !shortDescription || !categoryId || (!pdfPath && !driveUrl)) {
+      return NextResponse.json({ error: "Title, description, category, and PDF file or Drive Link are required" }, { status: 400 });
     }
 
     let slug = slugify(title);
@@ -135,7 +136,8 @@ export async function POST(req: Request) {
         isFeatured: Boolean(isFeatured),
         isTrending: Boolean(isTrending),
         isBestSeller: Boolean(isBestSeller),
-        pdfPath,
+        pdfPath: pdfPath || (driveUrl ? "drive" : ""),
+        driveUrl: driveUrl || null,
         previewPdfPath,
         enableWatermark: Boolean(enableWatermark),
         metaTitle: metaTitle || title,

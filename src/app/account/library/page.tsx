@@ -59,7 +59,11 @@ export default function MyLibraryPage() {
       });
       const data = await res.json();
       if (res.ok && data.downloadUrl) {
-        window.location.href = data.downloadUrl;
+        if (data.isDriveLink) {
+          window.open(data.downloadUrl, "_blank");
+        } else {
+          window.location.href = data.downloadUrl;
+        }
       } else {
         alert(data.error || "Failed to authorize download");
       }
@@ -80,8 +84,12 @@ export default function MyLibraryPage() {
       });
       const data = await res.json();
       if (res.ok && data.downloadUrl) {
-        setViewerPdfUrl(data.downloadUrl);
-        setViewerOpen(true);
+        if (data.isDriveLink) {
+          window.open(data.downloadUrl, "_blank");
+        } else {
+          setViewerPdfUrl(data.downloadUrl);
+          setViewerOpen(true);
+        }
       } else {
         alert(data.error || "Failed to load note");
       }

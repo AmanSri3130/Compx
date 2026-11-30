@@ -47,6 +47,18 @@ export async function POST(req: Request) {
       data: { downloadsCount: { increment: 1 } },
     });
 
+    // If note has a Google Drive / external cloud link, return it directly to the verified student!
+    if (note.driveUrl) {
+      return NextResponse.json({
+        success: true,
+        downloadUrl: note.driveUrl,
+        driveUrl: note.driveUrl,
+        isDriveLink: true,
+        noteTitle: note.title,
+        fileName: `${note.slug}.pdf`,
+      });
+    }
+
     return NextResponse.json({
       success: true,
       downloadUrl: `/api/notes/download/${token}`,

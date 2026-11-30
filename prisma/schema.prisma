@@ -81,7 +81,8 @@ model Note {
   isFeatured       Boolean      @default(false)
   isTrending       Boolean      @default(false)
   isBestSeller     Boolean      @default(false)
-  pdfPath          String       // Private storage path / key
+  pdfPath          String       // Private storage path / key or "drive"
+  driveUrl         String?      // Google Drive / Cloud storage link (accessible after verification)
   previewPdfPath   String?      // Public preview sample pages path
   enableWatermark  Boolean      @default(true)
   version          Int          @default(1)
