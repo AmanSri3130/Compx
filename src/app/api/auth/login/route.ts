@@ -30,6 +30,14 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Your account has been suspended. Please contact support." }, { status: 403 });
     }
 
+    // Disallow admin/super_admin accounts on the student storefront login
+    if (user.role === "ADMIN" || user.role === "SUPER_ADMIN") {
+      return NextResponse.json(
+        { error: "Administrative accounts cannot log in to the student storefront." },
+        { status: 403 }
+      );
+    }
+
     const isValid = await verifyPassword(password, user.password);
     if (!isValid) {
       return NextResponse.json({ error: "Invalid email or password" }, { status: 401 });

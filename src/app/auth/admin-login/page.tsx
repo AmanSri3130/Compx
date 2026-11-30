@@ -38,11 +38,6 @@ export default function AdminLoginPage() {
     }
   };
 
-  const handleQuickFill = (adminEmail: string, adminPass: string) => {
-    setEmail(adminEmail);
-    setPassword(adminPass);
-  };
-
   return (
     <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4 selection:bg-amber-500 selection:text-black">
       <div className="w-full max-w-md bg-slate-900 border border-slate-800 rounded-3xl p-8 shadow-2xl space-y-6 text-white relative overflow-hidden">
@@ -126,29 +121,6 @@ export default function AdminLoginPage() {
             )}
           </button>
         </form>
-
-        {/* Quick Credentials Helper for Admin */}
-        <div className="pt-4 border-t border-slate-800/80 relative z-10">
-          <p className="text-[10px] text-slate-500 text-center mb-2 font-medium">Quick Credentials for System Administrator:</p>
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={() => handleQuickFill("superadmin@compx.in", "SuperAdmin@123")}
-              className="p-2 bg-slate-800/50 hover:bg-slate-800 border border-slate-700/60 rounded-xl text-left transition"
-            >
-              <div className="text-[11px] font-bold text-amber-400">Master Admin</div>
-              <div className="text-[10px] text-slate-400 truncate">superadmin@compx.in</div>
-            </button>
-            <button
-              type="button"
-              onClick={() => handleQuickFill("academic@compx.in", "Academic@123")}
-              className="p-2 bg-slate-800/50 hover:bg-slate-800 border border-slate-700/60 rounded-xl text-left transition"
-            >
-              <div className="text-[11px] font-bold text-indigo-400">Academic Admin</div>
-              <div className="text-[10px] text-slate-400 truncate">academic@compx.in</div>
-            </button>
-          </div>
-        </div>
       </div>
     </div>
   );

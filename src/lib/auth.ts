@@ -58,15 +58,14 @@ export function verifyToken(token: string): SessionUser | null {
 }
 
 /**
- * Get current session user from cookies (Server Components / Server Actions / Route Handlers)
+ * Get current session user for storefront (STUDENT ONLY).
+ * Never reads or falls back to master admin cookie to guarantee 100% storefront separation.
  */
 export async function getSession(): Promise<SessionUser | null> {
   try {
     const cookieStore = cookies();
-    // Check master admin token first, then fallback to student token
-    const token =
-      cookieStore.get(ADMIN_COOKIE_NAME)?.value ||
-      cookieStore.get(STUDENT_COOKIE_NAME)?.value;
+    // Strictly read student token ONLY
+    const token = cookieStore.get(STUDENT_COOKIE_NAME)?.value;
     if (!token) return null;
 
     const decoded = verifyToken(token);
@@ -80,6 +79,7 @@ export async function getSession(): Promise<SessionUser | null> {
 
     if (!user || user.isBlocked) return null;
 
+    // Disallow admin/super_admin on standard student session if needed
     let permissions: string[] = [];
     try {
       permissions = JSON.parse(user.permissions);

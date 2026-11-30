@@ -39,20 +39,6 @@ function LoginPage() {
     }
   };
 
-  const handleDemoLogin = async (demoEmail: string, demoPass: string) => {
-    setEmail(demoEmail);
-    setPassword(demoPass);
-    setError("");
-    setLoading(true);
-    const res = await login(demoEmail, demoPass);
-    if (res.success) {
-      router.push(returnTo);
-    } else {
-      setError(res.error || "Demo login failed");
-      setLoading(false);
-    }
-  };
-
   return (
     <div className="min-h-[80vh] flex items-center justify-center p-4 bg-slate-50/50 dark:bg-slate-950/40">
       <div className="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
@@ -64,23 +50,6 @@ function LoginPage() {
           </div>
           <h1 className="text-2xl font-black text-slate-900 dark:text-white">Student Login</h1>
           <p className="text-xs text-slate-500">Access your unlocked notes and test materials</p>
-        </div>
-
-        {/* Demo Student Login for Quick Testing */}
-        <div className="p-3 bg-indigo-50/70 dark:bg-slate-800/80 rounded-2xl border border-indigo-100 dark:border-slate-700 text-xs space-y-2">
-          <p className="font-bold text-indigo-900 dark:text-indigo-200 flex items-center gap-1">
-            <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
-            <span>1-Click Student Demo:</span>
-          </p>
-          <div className="flex gap-1.5">
-            <button
-              type="button"
-              onClick={() => handleDemoLogin("student@compx.in", "Student@123")}
-              className="px-3 py-1 bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-300 font-bold rounded-lg border border-indigo-200 text-xs hover:bg-indigo-600 hover:text-white transition"
-            >
-              Fill Student Account (Aarav Sharma)
-            </button>
-          </div>
         </div>
 
         {error && (
